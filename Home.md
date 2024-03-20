@@ -8,7 +8,7 @@ Welcome to the cpp-inquirer wiki! I hope to provide some usage examples even the
 std::string answer = alx::Question{"any key", "What's your name?"}.ask(); // Keys do not matter in this example
 ```
 
-Or you can instantiate a Question object for later use and retrieve the answer later.
+Or you can instantiate a Question object and retrieve the answer later.
 
 ```cpp
 alx::Question question{"any key", "What's your name?"}.ask();
@@ -17,7 +17,7 @@ std::string answer = question.get_answer();
 
 
 
-## Using the `alx::Inquirer` class
+## Using the `Inquirer` class
 
 ```cpp
 auto inquirer = alx::Inquirer();
@@ -32,4 +32,19 @@ auto inquirer = alx::Inquirer();
 inquirer.add_question({ "query", "What do you want to do?" }).ask();
 // Calling inquirer.ask() would not prompt the user with an answered question again. To ask the user again, call 'ask()' like this
 inquirer.ask(true);
+```
+
+#### Retrieving answers from `Inquirer` class
+
+```cpp
+std::string answer = inquirer.answer("query"); // Where "query" is the key of your question.
+```
+
+## Asking the question until a criteria is met
+
+```cpp
+std::string name;
+alx::Question question{ "query", "What's your name?" };
+while (name.empty())
+    name = question.ask(true);
 ```
