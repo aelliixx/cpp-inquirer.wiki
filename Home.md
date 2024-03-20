@@ -45,6 +45,6 @@ std::string answer = inquirer.answer("query"); // Where "query" is the key of yo
 ```cpp
 std::string name;
 alx::Question question{ "query", "What's your name?" };
-while (name.empty())
+while (name.empty()) // This is your criteria
     name = question.ask(true);
 ```
